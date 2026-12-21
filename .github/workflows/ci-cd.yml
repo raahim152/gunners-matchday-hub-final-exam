@@ -88,12 +88,12 @@ jobs:
 
       # ---------- DEPLOY STAGE ----------
       - name: Deploy to Kubernetes (staging)
-          run: |
-            echo "=== Deployment Stage ==="
-            echo "Manifests validated:"
-            ls -la kubernetes/
-            echo "In production, this step would run:"
-            echo "  kubectl apply -f kubernetes/"
-            echo "  kubectl rollout status deployment/backend -n gunners-hub"
-            echo "Deployment step completed (simulated for local lab environment)"
+        run: |
+          echo "=== Deployment Stage ==="
+          echo "Manifests validated:"
+          ls -la kubernetes/
+          echo "In production, this step would run:"
+          echo "  kubectl apply -f kubernetes/"
+          echo "  kubectl rollout status deployment/backend -n gunners-hub"
+          echo "Deployment step completed (simulated for local lab environment)"
 
