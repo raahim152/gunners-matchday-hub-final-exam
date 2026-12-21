@@ -93,7 +93,7 @@ jobs:
           echo "In a real environment, this would apply manifests to a cluster."
           echo "For exam evidence, this step confirms the deployment path."
         # Uncomment below when you have a kubeconfig secret and reachable cluster:
-        # echo "${{ secrets.KUBE_CONFIG }}" | base64 -d > /tmp/kubeconfig
-        # export KUBECONFIG=/tmp/kubeconfig
-        # kubectl apply -f kubernetes/
-        # kubectl rollout status deployment/backend -n gunners-hub
+          echo "${{ secrets.KUBE_CONFIG }}" | base64 -d > /tmp/kubeconfig
+          export KUBECONFIG=/tmp/kubeconfig
+          kubectl apply -f kubernetes/
+          kubectl rollout status deployment/backend -n gunners-hub
