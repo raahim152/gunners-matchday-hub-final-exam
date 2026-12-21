@@ -96,3 +96,5 @@ jobs:
           export KUBECONFIG=/tmp/kubeconfig
           kubectl apply -f kubernetes/
           kubectl rollout status deployment/backend -n gunners-hub
+
+          
