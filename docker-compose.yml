@@ -1,0 +1,61 @@
+services:
+  db:
+    build: ./database
+    image: ${DOCKERHUB_USER:-raahim777}/gunners-db:latest
+    environment:
+      POSTGRES_USER: arsenal_user
+      POSTGRES_PASSWORD: arsenal_password
+      POSTGRES_DB: gunners_db
+    volumes:
+      - arsenal_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U arsenal_user -d gunners_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - gunners_network
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: ${DOCKERHUB_USER:-raahim777}/gunners-backend:latest
+    environment:
+      DB_USER: arsenal_user
+      DB_HOST: db
+      DB_NAME: gunners_db
+      DB_PASSWORD: arsenal_password
+      DB_PORT: 5432
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - gunners_network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: ${DOCKERHUB_USER:-raahim777}/gunners-frontend:latest
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - gunners_network
+    restart: unless-stopped
+
+volumes:
+  arsenal_pg_data:
+
+networks:
+  gunners_network:
+    driver: bridge
